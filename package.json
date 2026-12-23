@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "build": "next build",
+    "lint": "next lint",
+    "test": "jest",
+    "smoke-test": "npm run build && npm run lint && npm run test",
     "test": "npm run build && npm run lint && jest",
     "dev": "next dev",
     "build": "next build",
