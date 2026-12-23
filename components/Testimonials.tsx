@@ -11,7 +11,7 @@ const testimonials: Testimonial[] = [
   {
     name: "Sarah Jenkins",
     role: "Food Blogger, Sweet Tooth Diaries",
-    quote: "The single-origin dark chocolate is an absolute revelation. Rich, complex, and perfectly balanced. I&#39;ve never tasted anything quite like it.",
+    quote: "The single-origin dark chocolate is an absolute revelation. Rich, complex, and perfectly balanced. I've never tasted anything quite like it.",
     rating: 5
   },
   {
@@ -23,7 +23,7 @@ const testimonials: Testimonial[] = [
   {
     name: "Emily Chen",
     role: "Regular Customer",
-    quote: "As a vegan, finding high-quality chocolate is hard. Their plant-based truffles are creamy, delicious, and I never feel like I&#39;m compromising on taste.",
+    quote: "As a vegan, finding high-quality chocolate is hard. Their plant-based truffles are creamy, delicious, and I never feel like I'm compromising on taste.",
     rating: 4
   }
 ];
@@ -53,7 +53,7 @@ const Testimonials: React.FC = () => {
             What Our Customers Say
           </h2>
           <p className="text-lg text-stone-600 max-w-2xl mx-auto">
-            Don't just take our word for it. Here's what chocolate lovers around the world have to say about our artisanal creations.
+            Don&#39;t just take our word for it. Here&#39;s what chocolate lovers around the world have to say about our artisanal creations.
           </p>
         </div>
 
