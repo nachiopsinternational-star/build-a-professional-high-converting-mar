@@ -1,13 +1,22 @@
 import Layout from '../components/Layout';
 import { useEffect, useState } from 'react';
 
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  image: string;
+  category: string;
+}
+
 const ProductsPage = () => {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     fetch('/api/products')
       .then((res) => res.json())
-      .then((data) => setProducts(data));
+      .then((data: Product[]) => setProducts(Array.isArray(data) ? data : []));
   }, []);
 
   return (
