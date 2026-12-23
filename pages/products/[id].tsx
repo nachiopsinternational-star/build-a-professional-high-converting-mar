@@ -2,10 +2,18 @@ import Layout from '../../components/Layout';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
+interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  image: string;
+}
+
 const ProductDetailPage = () => {
   const router = useRouter();
   const { id } = router.query;
-  const [product, setProduct] = useState(null);
+  const [product, setProduct] = useState<Product | null>(null);
 
   useEffect(() => {
     if (id) {
