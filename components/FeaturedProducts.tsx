@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 // Mock product data for the featured products showcase
 const products = [

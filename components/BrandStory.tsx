@@ -46,7 +46,7 @@ const BrandStory: React.FC = () => {
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-amber-900">100%</div>
-                <div className="text-sm text-stone-500">Organic Cacao</div>
+                <div className="text-sm text-stone-500">Single Origin</div>
               </div>
             </div>
           </div>
