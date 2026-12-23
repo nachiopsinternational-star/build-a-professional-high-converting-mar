@@ -5,10 +5,6 @@
   "description": "Marketing and e-commerce website for an artisanal chocolate business.",
   "license": "MIT",
   "scripts": {
-    "build": "next build",
-    "lint": "next lint",
-    "test": "jest",
-    "smoke-test": "python scripts/smoke_test.py",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
