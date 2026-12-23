@@ -23,5 +23,7 @@ jobs:
 
     - name: Install dependencies
       run: npm ci
+    - name: Install dependencies
+      run: npm ci
     - name: Run smoke test
       run: python scripts/smoke_test.py
