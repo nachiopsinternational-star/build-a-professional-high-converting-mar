@@ -1,8 +1,8 @@
-import React, { useContext } from 'react';
-import { CartContext } from './CartContext';
+import React from 'react';
+import { useCart } from './CartContext';
 
 const CartSidebar = () => {
-  const { cart, removeFromCart } = useContext(CartContext);
+  const { cart, removeFromCart } = useCart();
 
   return (
     <div className="fixed right-0 top-0 h-full w-80 bg-white shadow-lg p-4">
