@@ -1,60 +1,77 @@
-import { useContext, useState } from 'react';
-import { useRouter } from 'next/router';
-import { CartContext } from '../components/CartContext';
+import Layout from '../components/Layout';
+import { useState } from 'react';
 
 const CheckoutPage = () => {
-  const { cart, clearCart } = useContext(CartContext);
-  const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    address: '',
+    city: '',
+    state: '',
+    zip: '',
+    cardNumber: '',
+    expiryDate: '',
+    cvv: ''
+  });
 
-  const handleCheckout = async () => {
-    setIsLoading(true);
-    try {
-      const response = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ cart }),
-      });
-      const data = await response.json();
-      clearCart();
-      router.push(`/order-confirmation?orderId=${data.orderId}`);
-    } catch (error) {
-      console.error('Checkout error:', error);
-    } finally {
-      setIsLoading(false);
-    }
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Handle form submission
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6">Checkout</h1>
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
-        {cart.length > 0 ? (
-          <ul className="divide-y divide-gray-200">
-            {cart.map((item) => (
-              <li key={item.id} className="py-4 flex justify-between">
-                <span>{item.name}</span>
-                <span>${item.price.toFixed(2)}</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>Your cart is empty</p>
-        )}
-        <div className="mt-6">
-          <button
-            onClick={handleCheckout}
-            disabled={isLoading || cart.length === 0}
-            className="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 disabled:opacity-50"
-          >
-            {isLoading ? 'Processing...' : 'Complete Purchase'}
-          </button>
-        </div>
+    <Layout>
+      <div className="container mx-auto px-4 py-8">
+        <h1 className="text-3xl font-bold mb-8">Checkout</h1>
+        <form onSubmit={handleSubmit} className="max-w-lg mx-auto">
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">Name</label>
+            <input type="text" name="name" value={formData.name} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">Email</label>
+            <input type="email" name="email" value={formData.email} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">Address</label>
+            <input type="text" name="address" value={formData.address} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">City</label>
+            <input type="text" name="city" value={formData.city} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">State</label>
+            <input type="text" name="state" value={formData.state} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">Zip</label>
+            <input type="text" name="zip" value={formData.zip} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">Card Number</label>
+            <input type="text" name="cardNumber" value={formData.cardNumber} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">Expiry Date</label>
+            <input type="text" name="expiryDate" value={formData.expiryDate} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <div className="mb-4">
+            <label className="block text-gray-700 mb-2">CVV</label>
+            <input type="text" name="cvv" value={formData.cvv} onChange={handleChange} className="w-full px-3 py-2 border rounded" />
+          </div>
+          <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded">Place Order</button>
+        </form>
       </div>
-    </div>
+    </Layout>
   );
 };
 
