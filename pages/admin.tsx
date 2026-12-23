@@ -40,19 +40,19 @@ const AdminPage = () => {
           <h2 className="text-2xl font-bold mb-4">Products</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {products.map(({ id, name, description, price, image }) => (
-              <div key={product.id} className="border p-4 rounded-lg">
+              <div key={id} className="border p-4 rounded-lg">
                 <div className="relative w-full h-48 mb-4">
                   <Image
-                    src={product.image}
-                    alt={product.name}
+                    src={image}
+                    alt={name}
                     width={300}
                     height={200}
                     className="object-cover rounded"
                   />
                 </div>
-                <h2 className="text-xl font-bold mb-2">{product.name}</h2>
-                <p className="text-gray-700 mb-4">{product.description}</p>
-                <p className="text-lg font-bold mb-4">${product.price}</p>
+                <h2 className="text-xl font-bold mb-2">{name}</h2>
+                <p className="text-gray-700 mb-4">{description}</p>
+                <p className="text-lg font-bold mb-4">${price}</p>
                 <button className="bg-blue-500 text-white px-4 py-2 rounded mr-2">Edit</button>
                 <button className="bg-red-500 text-white px-4 py-2 rounded">Delete</button>
               </div>
