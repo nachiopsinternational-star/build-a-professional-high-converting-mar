@@ -10,15 +10,8 @@
     "test": "jest",
     "smoke-test": "python scripts/smoke_test.py",
     "dev": "next dev",
-    "start": "next start"
-    "dev": "next dev",
-    "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "test": "jest",
-    "test:ci": "jest --ci --passWithNoTests",
-    "smoke-test": "npm run build && npm run lint && npm test",
-    "smoke_test": "npm run build && npm run lint && npm test"
+    "test:ci": "jest --ci --passWithNoTests"
   },
   "dependencies": {
     "next": "14.2.5",
