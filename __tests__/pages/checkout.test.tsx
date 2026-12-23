@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import Checkout from '@/pages/checkout';
 
-describe('Checkout Page', () => {
-  it('renders the checkout page', () => {
+describe('Checkout', () => {
+  it('renders a heading', () => {
     render(<Checkout />);
-    expect(screen.getByText(/Checkout/i)).toBeInTheDocument();
+    const heading = screen.getByRole('heading', {
+      name: /checkout/i,
+    });
+    expect(heading).toBeInTheDocument();
   });
 });

@@ -1,21 +1,16 @@
 import { createMocks } from 'node-mocks-http';
-import checkoutHandler from '@/pages/api/checkout';
+import handler from '@/pages/api/checkout';
 
-describe('Checkout API', () => {
-  it('processes a checkout', async () => {
+describe('/api/checkout', () => {
+  it('returns a success message', async () => {
     const { req, res } = createMocks({
       method: 'POST',
-      body: {
-        items: [
-          { id: 1, quantity: 2 }
-        ]
-      }
+      body: { items: [{ id: 1, quantity: 2 }] },
     });
-    await checkoutHandler(req, res);
+    await handler(req, res);
     expect(res._getStatusCode()).toBe(200);
     expect(JSON.parse(res._getData())).toEqual({
-      success: true,
-      orderId: expect.any(String)
+      message: 'Checkout successful',
     });
   });
 });

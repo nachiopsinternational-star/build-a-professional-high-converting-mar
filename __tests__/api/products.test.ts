@@ -1,20 +1,16 @@
 import { createMocks } from 'node-mocks-http';
-import productsHandler from '@/pages/api/products';
+import handler from '@/pages/api/products';
 
 describe('/api/products', () => {
   it('returns a list of products', async () => {
     const { req, res } = createMocks({
-      method: 'GET'
+      method: 'GET',
     });
-
-    await productsHandler(req, res);
+    await handler(req, res);
     expect(res._getStatusCode()).toBe(200);
-    expect(JSON.parse(res._getData())).toEqual(expect.arrayContaining([
-      expect.objectContaining({
-        id: expect.any(Number),
-        name: expect.any(String),
-        price: expect.any(Number)
-      })
-    ]));
+    expect(JSON.parse(res._getData())).toEqual([
+      { id: 1, name: 'Dark Chocolate', price: 10 },
+      { id: 2, name: 'Milk Chocolate', price: 8 },
+    ]);
   });
 });

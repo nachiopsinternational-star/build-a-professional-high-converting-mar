@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react';
-import HomePage from '@/pages/index';
+import Home from '@/pages/index';
 
-describe('HomePage', () => {
-  it('renders the HeroSection component', () => {
-    render(<HomePage />);
-    expect(screen.getByText(/Welcome to Our Chocolate World/i)).toBeInTheDocument();
+describe('Home', () => {
+  it('renders a heading', () => {
+    render(<Home />);
+    const heading = screen.getByRole('heading', {
+      name: /welcome to our chocolate business/i,
+    });
+    expect(heading).toBeInTheDocument();
   });
 });

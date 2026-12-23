@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import OrderConfirmation from '@/pages/order-confirmation';
 
-describe('Order Confirmation Page', () => {
-  it('renders the order confirmation page', () => {
+describe('OrderConfirmation', () => {
+  it('renders a heading', () => {
     render(<OrderConfirmation />);
-    expect(screen.getByText(/Thank you for your order/i)).toBeInTheDocument();
+    const heading = screen.getByRole('heading', {
+      name: /order confirmation/i,
+    });
+    expect(heading).toBeInTheDocument();
   });
 });

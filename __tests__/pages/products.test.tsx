@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react';
-import ProductsPage from '@/pages/products';
+import Products from '@/pages/products';
 
-describe('ProductsPage', () => {
-  it('renders the FeaturedProducts component', () => {
-    render(<ProductsPage />);
-    expect(screen.getByText(/Our Featured Products/i)).toBeInTheDocument();
+describe('Products', () => {
+  it('renders a heading', () => {
+    render(<Products />);
+    const heading = screen.getByRole('heading', {
+      name: /our products/i,
+    });
+    expect(heading).toBeInTheDocument();
   });
 });

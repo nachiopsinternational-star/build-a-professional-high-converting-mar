@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import Admin from '@/pages/admin';
 
-describe('Admin Page', () => {
-  it('renders the admin page', () => {
+describe('Admin', () => {
+  it('renders a heading', () => {
     render(<Admin />);
-    expect(screen.getByText(/Admin Dashboard/i)).toBeInTheDocument();
+    const heading = screen.getByRole('heading', {
+      name: /admin dashboard/i,
+    });
+    expect(heading).toBeInTheDocument();
   });
 });
