@@ -6,7 +6,9 @@ const AdminPage = () => {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
-    fetch('/api/products')
+    fetch('/api/products').then((res) => res.json()).then((data) => setProducts(data));
+
+    fetch('/api/orders').then((res) => res.json()).then((data) => setOrders(data));
       .then((res) => res.json())
       .then((data) => setProducts(data));
 
