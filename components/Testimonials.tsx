@@ -57,16 +57,18 @@ const Testimonials: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <div key={index} className="bg-white p-8 rounded-xl shadow-lg">
               <StarRating rating={testimonial.rating} />
-              <p className="mt-4 text-lg text-stone-600 italic">
+              <p className="mt-4 text-stone-600 italic">
                 "{testimonial.quote}"
               </p>
-              <div className="mt-6">
-                <p className="font-semibold text-stone-900">{testimonial.name}</p>
-                <p className="text-sm text-stone-500">{testimonial.role}</p>
+              <div className="mt-6 flex items-center">
+                <div className="ml-4">
+                  <p className="text-lg font-semibold text-stone-900">{testimonial.name}</p>
+                  <p className="text-sm text-stone-500">{testimonial.role}</p>
+                </div>
               </div>
             </div>
           ))}
