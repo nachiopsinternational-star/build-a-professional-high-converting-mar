@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 
 const BrandStory: React.FC = () => {
   return (
@@ -7,10 +8,12 @@ const BrandStory: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="relative">
             <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-              <img
+              <Image
                 src="/images/bean-to-bar.jpg"
                 alt="Artisanal chocolate making process from bean to bar"
                 className="w-full h-full object-cover"
+                width={600}
+                height={800}
               />
             </div>
             <div className="absolute -bottom-6 -right-6 bg-amber-900 text-white p-6 rounded-xl shadow-lg hidden md:block">
@@ -46,7 +49,7 @@ const BrandStory: React.FC = () => {
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-amber-900">100%</div>
-                <div className="text-sm text-stone-500">Single Origin</div>
+                <div className="text-sm text-stone-500">Natural Ingredients</div>
               </div>
             </div>
           </div>
