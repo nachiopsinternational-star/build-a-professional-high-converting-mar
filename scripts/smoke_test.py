@@ -3,20 +3,17 @@
 import subprocess
 import sys
 
-# Run npm commands
+# Run npm install to ensure all dependencies are installed
+subprocess.run(['npm', 'install'], check=True)
+
+# Run build, lint, and test commands
 commands = [
-    "npm run build",
-    "npm run lint",
-    "npm test"
+    ['npm', 'run', 'build'],
+    ['npm', 'run', 'lint'],
+    ['npm', 'run', 'test']
 ]
 
-for command in commands:
-    process = subprocess.Popen(command.split(), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    stdout, stderr = process.communicate()
-    
-    if process.returncode != 0:
-        print(f"Command failed: {command}")
-        print(stderr.decode())
-        sys.exit(process.returncode)
-
-sys.exit(0)
+for cmd in commands:
+    result = subprocess.run(cmd)
+    if result.returncode != 0:
+        sys.exit(result.returncode)
