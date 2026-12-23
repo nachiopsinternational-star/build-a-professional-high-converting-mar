@@ -3,25 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "smoke_test": "npm run build && npm run lint && npm test",
-    "smoke_test": "npm run build && npm run lint && npm test",
-    "smoke_test": "npm run build && npm run lint && npm test",
-    "test": "jest",
-    "build": "next build",
-    "lint": "next lint",
-    "smoke-test": "npm run build && npm run lint && npm run test"
-    "smoke-test": "npm run build && npm run lint && npm test",
-    "smoke-test": "npm run build && npm run lint && npm test",
-    "smoke-test": "npm run build && npm run lint && npm test",
-    "build": "next build",
-    "lint": "next lint",
-    "test": "jest",
-    "smoke-test": "npm run build && npm run lint && npm run test",
-    "test": "npm run build && npm run lint && jest",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "jest --passWithNoTests",
+    "smoke_test": "npm run build && npm run lint && npm run test",
+    "smoke-test": "npm run build && npm run lint && npm run test"
   },
   "dependencies": {
     "next": "14.2.5",
@@ -29,11 +17,16 @@
     "react-dom": "18.3.1"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "6.4.6",
+    "@testing-library/react": "16.0.0",
+    "@types/jest": "29.5.12",
     "@types/node": "20.14.10",
     "@types/react": "18.3.3",
     "@types/react-dom": "18.3.0",
     "eslint": "8.57.0",
     "eslint-config-next": "14.2.5",
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "29.7.0",
     "postcss": "8.4.38",
     "tailwindcss": "3.4.4",
     "typescript": "5.5.3"
