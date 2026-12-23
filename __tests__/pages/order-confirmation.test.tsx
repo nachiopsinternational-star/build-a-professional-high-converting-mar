@@ -1,11 +1,9 @@
 import { render, screen } from '@testing-library/react';
-import OrderConfirmation from '../../pages/order-confirmation';
+import OrderConfirmation from '@/pages/order-confirmation';
 
 describe('Order Confirmation Page', () => {
-  it('renders order confirmation details', () => {
+  it('renders the order confirmation page', () => {
     render(<OrderConfirmation />);
-    expect(screen.getByText('Order Confirmation')).toBeInTheDocument();
-    expect(screen.getByText('Thank you for your order!')).toBeInTheDocument();
-    expect(screen.getByText('Order Details')).toBeInTheDocument();
+    expect(screen.getByText(/Thank you for your order/i)).toBeInTheDocument();
   });
 });

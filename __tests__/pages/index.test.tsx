@@ -1,9 +1,9 @@
-import React from 'react';
-import { render } from '@testing-library/react';
-import Home from '../../pages/index';
+import { render, screen } from '@testing-library/react';
+import Index from '@/pages/index';
 
-describe('Home page', () => {
-  it('renders without crashing', () => {
-    render(<Home />);
+describe('Index Page', () => {
+  it('renders the hero section', () => {
+    render(<Index />);
+    expect(screen.getByText(/Welcome to Our Chocolate World/i)).toBeInTheDocument();
   });
 });
