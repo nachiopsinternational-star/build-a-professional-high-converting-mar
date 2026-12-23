@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "smoke-test": "npm run build && npm run lint && npm test",
+    "smoke-test": "npm run build && npm run lint && npm test",
     "build": "next build",
     "lint": "next lint",
     "test": "jest",
