@@ -9,6 +9,13 @@
     "start": "next start",
     "lint": "next lint",
     "test": "jest",
+    "smoke_test": "python scripts/smoke_test.py",
+    "smoke-test": "npm run smoke_test"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "jest",
     "smoke_test": "npm run build && npm run lint && npm test",
     "smoke-test": "npm run build && npm run lint && npm test"
   },
