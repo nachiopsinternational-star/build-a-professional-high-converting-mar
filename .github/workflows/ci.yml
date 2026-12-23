@@ -2,58 +2,24 @@ name: CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
   pull_request:
-    branches:
-      - main
-  workflow_dispatch:
-
-# Cancel superseded runs on the same ref to save CI minutes.
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+    branches: [ main ]
 
 jobs:
-  smoke-test:
-    name: Install, Build, Lint & Test
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
 
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+    - uses: actions/checkout@v2
 
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '18'
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+    - name: Install dependencies
+      run: npm install
 
-      - name: Print tool versions
-        run: |
-          node --version
-          npm --version
-          python --version
-
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Verify Next.js CLI is available
-        run: npx --no-install next --version
-
-      - name: Run smoke test (build, lint, test)
-        run: python scripts/smoke_test.py
-
-      - name: Upload Next.js build output
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: next-build-output
-          path: .next
-          if-no-files-found: ignore
-          retention-days: 7
+    - name: Run smoke test
+      run: python scripts/smoke_test.py
