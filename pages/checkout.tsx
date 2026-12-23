@@ -1,125 +1,61 @@
-import { useState, useEffect } from "react";
-import { useRouter } from "next/router";
-import Head from "next/head";
+import { useContext, useState } from 'react';
+import { useRouter } from 'next/router';
+import { CartContext } from '../components/CartContext';
 
-interface CartItem {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
-}
-
-export default function CheckoutPage() {
+const CheckoutPage = () => {
+  const { cart, clearCart } = useContext(CartContext);
+  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [processing, setProcessing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const cart = localStorage.getItem("cart");
-    if (cart) {
-      try {
-        const parsed = JSON.parse(cart);
-        setItems(parsed);
-      } catch (e) {
-        setError("Invalid cart data");
-      }
-    } else {
-      setError("Your cart is empty");
-    }
-    setLoading(false);
-  }, []);
-
-  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   const handleCheckout = async () => {
-    setProcessing(true);
-    setError(null);
+    setIsLoading(true);
     try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ cart }),
       });
-      const data = await res.json();
-      if (data.status === "success") {
-        // In a real implementation, redirect to data.url
-        alert(`Checkout successful! Order total: $${total.toFixed(2)}`);
-        localStorage.removeItem("cart");
-        router.push("/");
-      } else {
-        setError(data.message || "Checkout failed");
-      }
-    } catch (e) {
-      setError("Network error. Please try again.");
+      const data = await response.json();
+      clearCart();
+      router.push(`/order-confirmation?orderId=${data.orderId}`);
+    } catch (error) {
+      console.error('Checkout error:', error);
     } finally {
-      setProcessing(false);
+      setIsLoading(false);
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-lg text-gray-600">Loading checkout...</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <Head>
-        <title>Checkout | Artisanal Chocolate</title>
-      </Head>
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Checkout</h1>
-
-        {error && (
-          <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
-            {error}
-          </div>
-        )}
-
-        {items.length > 0 ? (
-          <div className="bg-white shadow rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Order Summary</h2>
-            <ul className="divide-y divide-gray-200">
-              {items.map((item) => (
-                <li key={item.id} className="py-3 flex justify-between">
-                  <div>
-                    <p className="font-medium text-gray-900">{item.name}</p>
-                    <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
-                  </div>
-                  <p className="font-medium text-gray-900">
-                    ${(item.price * item.quantity).toFixed(2)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 pt-4 border-t border-gray-200 flex justify-between">
-              <span className="text-lg font-semibold text-gray-900">Total</span>
-              <span className="text-lg font-bold text-gray-900">${total.toFixed(2)}</span>
-            </div>
-            <button
-              onClick={handleCheckout}
-              disabled={processing}
-              className="mt-6 w-full bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 px-4 rounded-lg transition disabled:opacity-50"
-            >
-              {processing ? "Processing..." : "Proceed to Payment"}
-            </button>
-          </div>
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-6">Checkout</h1>
+      <div className="bg-white rounded-lg shadow-md p-6">
+        <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
+        {cart.length > 0 ? (
+          <ul className="divide-y divide-gray-200">
+            {cart.map((item) => (
+              <li key={item.id} className="py-4 flex justify-between">
+                <span>{item.name}</span>
+                <span>${item.price.toFixed(2)}</span>
+              </li>
+            ))}
+          </ul>
         ) : (
-          <div className="text-center py-12">
-            <p className="text-gray-600">Your cart is empty.</p>
-            <button
-              onClick={() => router.push("/products")}
-              className="mt-4 text-amber-700 hover:underline font-medium"
-            >
-              Browse Products
-            </button>
-          </div>
+          <p>Your cart is empty</p>
         )}
+        <div className="mt-6">
+          <button
+            onClick={handleCheckout}
+            disabled={isLoading || cart.length === 0}
+            className="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 disabled:opacity-50"
+          >
+            {isLoading ? 'Processing...' : 'Complete Purchase'}
+          </button>
+        </div>
       </div>
     </div>
   );
-}
+};
+
+export default CheckoutPage;
