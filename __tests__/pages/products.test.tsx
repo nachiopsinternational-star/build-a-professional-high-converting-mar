@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
-import Products from '@/pages/products';
+import ProductsPage from '@/pages/products';
 
-describe('Products Page', () => {
-  it('renders the products page', () => {
-    render(<Products />);
-    expect(screen.getByText(/Our Chocolate Collection/i)).toBeInTheDocument();
+describe('ProductsPage', () => {
+  it('renders the FeaturedProducts component', () => {
+    render(<ProductsPage />);
+    expect(screen.getByText(/Our Featured Products/i)).toBeInTheDocument();
   });
 });

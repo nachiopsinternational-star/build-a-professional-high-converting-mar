@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
-import Index from '@/pages/index';
+import HomePage from '@/pages/index';
 
-describe('Index Page', () => {
-  it('renders the hero section', () => {
-    render(<Index />);
+describe('HomePage', () => {
+  it('renders the HeroSection component', () => {
+    render(<HomePage />);
     expect(screen.getByText(/Welcome to Our Chocolate World/i)).toBeInTheDocument();
   });
 });
