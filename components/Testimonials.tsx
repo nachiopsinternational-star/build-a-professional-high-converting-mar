@@ -53,7 +53,7 @@ const Testimonials: React.FC = () => {
             What Our Customers Say
           </h2>
           <p className="text-lg text-stone-600 max-w-2xl mx-auto">
-            Don&#39;t just take our word for it. Here&#39;s what chocolate lovers around the world have to say about our artisanal creations.
+            Don't just take our word for it. Here's what chocolate lovers around the world have to say about our artisanal creations.
           </p>
         </div>
 
