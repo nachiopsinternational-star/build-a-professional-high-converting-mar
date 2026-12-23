@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 const HeroSection: React.FC = () => {
   return (
@@ -21,18 +22,18 @@ const HeroSection: React.FC = () => {
           obsessive craftsmanship.
         </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-          <a
+          <Link
             href="/products"
             className="rounded-full bg-amber-500 px-8 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-amber-600"
           >
             Shop Now
-          </a>
-          <a
+          </Link>
+          <Link
             href="#story"
             className="rounded-full border border-white/60 px-8 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
           >
             Our Story
-          </a>
+          </Link>
         </div>
       </div>
     </section>
