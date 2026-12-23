@@ -39,7 +39,7 @@ const AdminPage = () => {
         <div className="mb-8">
           <h2 className="text-2xl font-bold mb-4">Products</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {products.map((product) => (
+            {products.map(({ id, name, description, price, image }) => (
               <div key={product.id} className="border p-4 rounded-lg">
                 <div className="relative w-full h-48 mb-4">
                   <Image
