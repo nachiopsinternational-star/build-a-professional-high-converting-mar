@@ -1,6 +1,7 @@
 import Layout from '../../components/Layout';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 interface Product {
   id: string;
@@ -29,7 +30,7 @@ const ProductDetailPage = () => {
     <Layout>
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row">
-          <img src={product.image} alt={product.name} className="w-full md:w-1/2 h-96 object-cover mb-4 md:mb-0 md:mr-8" />
+          <Image src={product.image} alt={product.name} width={800} height={600} className="w-full md:w-1/2 h-96 object-cover mb-4 md:mb-0 md:mr-8" />
           <div className="md:w-1/2">
             <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
             <p className="text-gray-700 mb-4">{product.description}</p>

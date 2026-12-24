@@ -9,7 +9,7 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    name: "Sarah Jenkins",
+    name: &quot;Sarah Jenkins",
     role: "Food Blogger, Sweet Tooth Diaries",
     quote: "The single-origin dark chocolate is an absolute revelation. Rich, complex, and perfectly balanced. I&#39;ve never tasted anything quite like it.",
     rating: 5
